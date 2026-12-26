@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243b">
+  <meta name="description" content="فروشگاه ایوان زی، مخصوص شهر ایوانکی">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <title>فروشگاه ایوان زی</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#f7f8fa;color:#17263d;font-family:Tahoma,Arial,sans-serif}
+    header{background:#14243b;color:white;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+    .brand{font-size:26px;font-weight:800;letter-spacing:.5px}.tag{font-size:13px;color:#ffd29b;margin-top:5px}
+    .loc{margin-top:18px;background:#ffffff20;border:1px solid #ffffff35;padding:10px 13px;border-radius:12px;display:inline-block}
+    .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;direction:ltr}
+    .brand-wrap{direction:rtl}
+    .menu-button{width:44px;height:44px;flex:0 0 44px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+    .menu-shade{position:fixed;inset:0;background:#0008;z-index:20;opacity:0;visibility:hidden;transition:.2s}
+    .menu-shade.open{opacity:1;visibility:visible}
+    .side-menu{position:absolute;top:0;left:0;width:min(82vw,320px);height:100%;background:#fff;color:#17263d;padding:22px 18px;transform:translateX(-100%);transition:.25s;box-shadow:4px 0 24px #0002}
+    .menu-shade.open .side-menu{transform:translateX(0)}
+    .menu-heading{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700;margin-bottom:20px}
+    .menu-close{border:0;background:#eef1f5;border-radius:9px;padding:7px 12px;font-size:20px;color:#17263d}
+    .menu-item{display:block;width:100%;text-align:right;padding:15px 12px;margin:6px 0;border:0;border-radius:11px;background:#f5f7fa;color:#17263d;font:inherit;font-size:15px;cursor:pointer}
+    .menu-item:active{background:#e8edf4}
+    .menu-item.download{background:#14243b;color:white}
+    body.menu-open{overflow:hidden}
+    main{padding:20px 16px 95px;max-width:620px;margin:auto}
+    .welcome{font-size:20px;font-weight:700;margin:5px 0 8px}.sub{color:#687386;font-size:14px;margin-bottom:20px}
+    .search{width:100%;padding:14px;border:1px solid #dce1e8;border-radius:14px;font-size:15px;background:white;margin-bottom:20px}
+    .stores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .store{background:white;border:1px solid #e6e9ee;border-radius:18px;padding:18px 12px;min-height:145px;box-shadow:0 4px 14px #14243b0a}
+    .emoji{font-size:32px}.store h2{font-size:16px;margin:12px 0 5px}.store p{font-size:12px;color:#778196;margin:0}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e8ed;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));}
+    nav span{font-size:13px;color:#34445d;text-align:center} nav b{display:block;font-size:19px;margin-bottom:3px}
+    .note{font-size:12px;color:#8992a1;margin-top:22px;text-align:center}
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="brand-wrap"><div class="brand">Eivan Z</div><div class="tag">فروشگاه ایوان زی · مخصوص شهر ایوانکی</div></div>
+    <button class="menu-button" id="openMenu" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+  </div>
+  <div class="loc">📍 ایوانکی</div>
+</header>
+
+<div class="menu-shade" id="menuShade" aria-hidden="true">
+  <aside class="side-menu" role="dialog" aria-modal="true" aria-label="منوی اصلی">
+    <div class="menu-heading"><span>منوی ایوان زی</span><button class="menu-close" id="closeMenu" aria-label="بستن منو">×</button></div>
+    <button class="menu-item" id="homeMenu">⌂　صفحه اصلی</button>
+    <button class="menu-item" id="accountMenu">♙　حساب کاربری</button>
+    <button class="menu-item" id="cartMenu">🛍　سبد خرید</button>
+    <button class="menu-item download" id="installMenu">⬇　دانلود اپلیکیشن</button>
+  </aside>
+</div>
+<main>
+  <div class="welcome">سلام، به ایوان زی خوش آمدید</div>
+  <div class="sub">خرید آسان از فروشگاه‌های شهر شما</div>
+  <input class="search" type="search" placeholder="🔎 جست‌وجو در فروشگاه‌ها">
+  <section class="stores">
+    <article class="store"><div class="emoji">🛒</div><h2>هایپرمارکت</h2><p>مواد غذایی و کالاهای روزمره</p></article>
+    <article class="store"><div class="emoji">🧴</div><h2>تراست</h2><p>آرایشی و بهداشتی</p></article>
+  </section>
+  <div class="note">نسخهٔ نمایشی اولیه · سفارش و پرداخت هنوز فعال نیست</div>
+</main>
+<nav><span><b>⌂</b>خانه</span><span><b>🛍</b>سبد خرید</span><span><b>♙</b>حساب من</span></nav>
+<script>
+let deferredInstallPrompt = null;
+const menuShade = document.getElementById('menuShade');
+const openMenuButton = document.getElementById('openMenu');
+
+function openMenu() {
+  menuShade.classList.add('open');
+  menuShade.setAttribute('aria-hidden', 'false');
+  openMenuButton.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('menu-open');
+}
+function closeMenu() {
+  menuShade.classList.remove('open');
+  menuShade.setAttribute('aria-hidden', 'true');
+  openMenuButton.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('menu-open');
+}
+openMenuButton.addEventListener('click', openMenu);
+document.getElementById('closeMenu').addEventListener('click', closeMenu);
+menuShade.addEventListener('click', (event) => {
+  if (event.target === menuShade) closeMenu();
+});
+document.getElementById('homeMenu').addEventListener('click', () => {
+  closeMenu();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+document.getElementById('accountMenu').addEventListener('click', () => {
+  closeMenu();
+  alert('بخش حساب کاربری به‌زودی فعال می‌شود.');
+});
+document.getElementById('cartMenu').addEventListener('click', () => {
+  closeMenu();
+  alert('بخش سبد خرید به‌زودی فعال می‌شود.');
+});
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+document.getElementById('installMenu').addEventListener('click', async () => {
+  closeMenu();
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  } else if (window.matchMedia('(display-mode: standalone)').matches) {
+    alert('اپلیکیشن ایوان زی هم‌اکنون روی گوشی نصب شده است.');
+  } else {
+    alert('برای نصب ایوان زی، از منوی مرورگر گزینه «افزودن به صفحه اصلی» یا «نصب برنامه» را انتخاب کنید. اگر این گزینه را نمی‌بینید، ابتدا صفحه را در مرورگر Chrome باز کنید.');
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>

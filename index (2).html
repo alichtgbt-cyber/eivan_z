@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14864b">
+  <meta name="description" content="فروشگاه ایوان زی، مخصوص شهر ایوانکی">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <title>فروشگاه ایوان زی</title>
+  <style>
+    :root{--green:#14864b;--green-dark:#08703b;--green-soft:#e8f5e9;--ink:#17263d;--muted:#758194;--bg:#f6f8f7;--line:#e4eae6}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+    button,input{font:inherit}
+    header{position:relative;overflow:hidden;background:linear-gradient(135deg,#08713d 0%,#159653 65%,#4caf70 100%);color:#fff;padding:22px 20px 30px;border-radius:0 0 34px 34px;min-height:250px}
+    header:before{content:"";position:absolute;inset:auto -80px -125px auto;width:330px;height:260px;background:#fff;border-radius:50%;opacity:.10;transform:rotate(-18deg)}
+    header:after{content:"";position:absolute;left:-85px;top:-130px;width:240px;height:240px;border:1px solid #ffffff35;border-radius:50%}
+    .header-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .brand-wrap{direction:rtl}
+    .brand{font-size:29px;font-weight:900;letter-spacing:.2px}
+    .tag{font-size:13px;color:#e3f5e8;margin-top:7px}
+    .menu-button{width:48px;height:48px;border:1px solid #ffffff70;border-radius:14px;background:#ffffff20;color:#fff;font-size:26px;cursor:pointer}
+    .hero-art{position:absolute;left:18px;bottom:5px;font-size:70px;line-height:1;filter:drop-shadow(0 8px 8px #064b2c55);transform:rotate(-7deg);opacity:.98}
+    .loc{position:relative;z-index:2;display:flex;align-items:center;gap:9px;margin-top:24px;padding:12px 16px;max-width:min(100%,290px);border:1px solid #ffffff65;border-radius:15px;background:#ffffff20;color:#fff;cursor:pointer;text-align:right}
+    .loc .pin{font-size:20px}
+    #locationText{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .loc .chevron{opacity:.8;margin-right:auto}
+    main{max-width:680px;margin:auto;padding:27px 18px 110px}
+    .welcome{font-size:22px;font-weight:800;margin:3px 0 9px}
+    .sub{font-size:14px;color:var(--muted);margin-bottom:26px}
+    .stores{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .store{min-width:0;min-height:178px;padding:19px 15px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 22px #183d2810;cursor:pointer;transition:transform .16s,box-shadow .16s}
+    .store:active{transform:scale(.98)}
+    .store-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:#e6f4e9;font-size:32px;margin-bottom:15px}
+    .store:nth-child(2) .store-icon{background:#fff0df}
+    .store h2{font-size:17px;margin:0 0 8px}
+    .store p{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
+    .store .go{display:inline-block;margin-top:12px;color:var(--green-dark);font-size:11px;font-weight:bold}
+    .note{text-align:center;color:#8a958e;font-size:11px;margin-top:24px;line-height:2}
+    nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:11px 6px calc(11px + env(safe-area-inset-bottom))}
+    nav button{min-width:72px;border:0;background:none;color:#536174;font-size:12px;cursor:pointer}
+    nav b{display:block;color:#16834a;font-size:22px;margin-bottom:4px}
+    .menu-shade{position:fixed;inset:0;z-index:20;background:#06170dcc;opacity:0;visibility:hidden;transition:.2s}
+    .menu-shade.open{opacity:1;visibility:visible}
+    .side-menu{position:absolute;top:0;right:0;width:min(84vw,330px);height:100%;padding:22px 18px;background:#fff;color:var(--ink);transform:translateX(105%);transition:.25s;box-shadow:-5px 0 25px #0002}
+    .menu-shade.open .side-menu{transform:translateX(0)}
+    .menu-heading{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700;margin-bottom:20px}
+    .menu-close{border:0;background:#edf5ef;border-radius:9px;padding:7px 12px;font-size:20px;color:var(--ink)}
+    .menu-item{display:block;width:100%;text-align:right;padding:15px 12px;margin:7px 0;border:0;border-radius:12px;background:#f3f7f4;color:var(--ink);font-size:15px;cursor:pointer}
+    .menu-item.download{background:var(--green);color:white}
+    body.menu-open,body.modal-open{overflow:hidden}
+    .modal{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;padding:14px;background:#06170d99}
+    .modal.show{display:flex}
+    .sheet{width:min(100%,520px);max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border-radius:25px;padding:22px;box-shadow:0 18px 60px #0004}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+    .sheet h3{margin:0;font-size:19px}
+    .sheet-close{border:0;background:#f0f3f1;border-radius:10px;padding:6px 12px;font-size:22px;color:#58665d;cursor:pointer}
+    .sheet p{font-size:13px;line-height:1.9;color:var(--muted);margin:8px 0 15px}
+    .action{display:block;width:100%;padding:14px;border:0;border-radius:13px;background:var(--green);color:#fff;margin-top:10px;cursor:pointer}
+    .action.secondary{background:#edf6ef;color:#176b3e;border:1px solid #cfe5d4}
+    .address-input{width:100%;border:1px solid #dce5df;border-radius:12px;padding:13px;background:#fbfdfb;color:var(--ink);margin:5px 0}
+    .hint{font-size:11px!important;color:#89958d!important}
+    @media(min-width:650px){header{padding-left:max(22px,calc((100vw - 640px)/2));padding-right:max(22px,calc((100vw - 640px)/2))}main{padding-top:36px}.hero-art{left:max(24px,calc((100vw - 640px)/2))}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="brand-wrap"><div class="brand">Eivan Z</div><div class="tag">فروشگاه ایوان زی · مخصوص شهر ایوانکی</div></div>
+    <button class="menu-button" id="openMenu" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+  </div>
+  <button class="loc" id="openLocation" type="button"><span class="pin">📍</span><span id="locationText">انتخاب آدرس</span><span class="chevron">⌄</span></button>
+  <div class="hero-art" aria-hidden="true">🛒</div>
+</header>
+
+<div class="menu-shade" id="menuShade" aria-hidden="true">
+  <aside class="side-menu" role="dialog" aria-modal="true" aria-label="منوی اصلی">
+    <div class="menu-heading"><span>منوی ایوان زی</span><button class="menu-close" id="closeMenu" aria-label="بستن منو">×</button></div>
+    <button class="menu-item" id="homeMenu">⌂　صفحه اصلی</button>
+    <button class="menu-item" id="accountMenu">♙　حساب کاربری</button>
+    <button class="menu-item" id="cartMenu">🛍　سبد خرید</button>
+    <button class="menu-item download" id="installMenu">⬇　دانلود اپلیکیشن</button>
+  </aside>
+</div>
+
+<main>
+  <div class="welcome">سلام، به ایوان زی خوش آمدید</div>
+  <div class="sub">خرید آسان از فروشگاه‌های شهر شما</div>
+  <section class="stores">
+    <article class="store" data-store="هایپرمارکت" tabindex="0" role="button" aria-label="ورود به هایپرمارکت">
+      <div class="store-icon">🛒</div><h2>هایپرمارکت</h2><p>مواد غذایی و کالاهای روزمره</p><span class="go">مشاهده فروشگاه ←</span>
+    </article>
+    <article class="store" data-store="تراست" tabindex="0" role="button" aria-label="ورود به تراست">
+      <div class="store-icon">🧴</div><h2>تراست</h2><p>آرایشی و بهداشتی</p><span class="go">مشاهده فروشگاه ←</span>
+    </article>
+  </section>
+  <div class="note">نسخهٔ نمایشی اولیه · سفارش و پرداخت هنوز فعال نیست</div>
+</main>
+
+<nav>
+  <button id="accountNav"><b>♙</b>حساب من</button>
+  <button id="cartNav"><b>🛍</b>سبد خرید</button>
+  <button id="homeNav"><b>⌂</b>خانه</button>
+</nav>
+
+<div class="modal" id="locationModal" aria-hidden="true">
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
+    <div class="sheet-head"><h3 id="locationTitle">انتخاب آدرس</h3><button class="sheet-close" id="closeLocation" aria-label="بستن">×</button></div>
+    <p>موقعیت تحویل را ثبت کنید تا از این پس در بالای سایت نمایش داده شود.</p>
+    <button class="action" id="useMyLocation">◎ ثبت موقعیت فعلی من</button>
+    <button class="action secondary" id="openMaps">↗ باز کردن گوگل مپ برای انتخاب مکان</button>
+    <p>پس از انتخاب مکان در گوگل‌مپ، لینک اشتراک‌گذاری یا مختصات آن را کپی و در کادر زیر وارد کنید.</p>
+    <input class="address-input" id="mapAddress" type="text" placeholder="لینک گوگل مپ یا مختصات (مثلاً 35.123, 52.345)" autocomplete="off">
+    <button class="action" id="saveAddress">ذخیره آدرس</button>
+    <p class="hint">برای نمایش موقعیت دقیق، دسترسی مکان‌یابی مرورگر را مجاز کنید. آدرس ثبت‌شده در همین مرورگر ذخیره می‌شود.</p>
+  </section>
+</div>
+
+<script>
+let deferredInstallPrompt = null;
+const $ = id => document.getElementById(id);
+const menuShade = $('menuShade');
+const locationModal = $('locationModal');
+const openMenuButton = $('openMenu');
+
+function openMenu(){menuShade.classList.add('open');menuShade.setAttribute('aria-hidden','false');openMenuButton.setAttribute('aria-expanded','true');document.body.classList.add('menu-open')}
+function closeMenu(){menuShade.classList.remove('open');menuShade.setAttribute('aria-hidden','true');openMenuButton.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}
+function openLocation(){locationModal.classList.add('show');locationModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
+function closeLocation(){locationModal.classList.remove('show');locationModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
+function updateLocation(label, mapUrl){
+  localStorage.setItem('eivanz-address-label',label);
+  if(mapUrl)localStorage.setItem('eivanz-address-map',mapUrl);
+  $('locationText').textContent=label;
+  closeLocation();
+}
+function openGoogleMaps(query){
+  const url=query
+    ? 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query)
+    : 'https://www.google.com/maps';
+  window.open(url,'_blank','noopener');
+}
+openMenuButton.addEventListener('click',openMenu);
+$('closeMenu').addEventListener('click',closeMenu);
+menuShade.addEventListener('click',e=>{if(e.target===menuShade)closeMenu()});
+$('openLocation').addEventListener('click',openLocation);
+$('closeLocation').addEventListener('click',closeLocation);
+locationModal.addEventListener('click',e=>{if(e.target===locationModal)closeLocation()});
+$('openMaps').addEventListener('click',()=>openGoogleMaps());
+$('saveAddress').addEventListener('click',()=>{
+  const value=$('mapAddress').value.trim();
+  if(!value){alert('لطفاً لینک گوگل‌مپ یا مختصات مکان را وارد کنید.');return}
+  let label=value;
+  const coord=value.match(/(-?\d{1,2}\.\d+)\s*[,،]\s*(-?\d{1,3}\.\d+)/);
+  if(coord)label='موقعیت انتخاب‌شده: '+coord[1]+', '+coord[2];
+  else if(value.includes('google.com/maps')||value.includes('maps.app.goo.gl'))label='آدرس انتخاب‌شده در نقشه';
+  if(value.includes('google.com/maps')||value.includes('maps.app.goo.gl'))localStorage.setItem('eivanz-address-map',value);
+  updateLocation(label);
+});
+$('useMyLocation').addEventListener('click',()=>{
+  if(!navigator.geolocation){alert('مرورگر شما از موقعیت‌یابی پشتیبانی نمی‌کند.');return}
+  $('useMyLocation').textContent='در حال دریافت موقعیت…';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude.toFixed(6),lng=pos.coords.longitude.toFixed(6);
+    const coords=lat+', '+lng;
+    localStorage.setItem('eivanz-address-coordinates',coords);
+    updateLocation('موقعیت من: '+coords,'https://www.google.com/maps?q='+encodeURIComponent(coords));
+    $('useMyLocation').textContent='◎ ثبت موقعیت فعلی من';
+  },()=>{
+    $('useMyLocation').textContent='◎ ثبت موقعیت فعلی من';
+    alert('دریافت موقعیت انجام نشد. اجازه مکان‌یابی را بررسی کنید یا لینک گوگل‌مپ را وارد کنید.');
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+});
+const savedAddress=localStorage.getItem('eivanz-address-label');
+if(savedAddress)$('locationText').textContent=savedAddress;
+$('homeMenu').addEventListener('click',()=>{closeMenu();window.scrollTo({top:0,behavior:'smooth'})});
+function comingSoon(section){alert('بخش '+section+' در نسخه بعدی فعال می‌شود.')}
+$('accountMenu').addEventListener('click',()=>{closeMenu();comingSoon('حساب کاربری')});
+$('cartMenu').addEventListener('click',()=>{closeMenu();comingSoon('سبد خرید')});
+$('accountNav').addEventListener('click',()=>comingSoon('حساب کاربری'));
+$('cartNav').addEventListener('click',()=>comingSoon('سبد خرید'));
+$('homeNav').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.querySelectorAll('.store').forEach(card=>{
+  const open=()=>comingSoon(card.dataset.store);
+  card.addEventListener('click',open);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+});
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event});
+$('installMenu').addEventListener('click',async()=>{
+  closeMenu();
+  if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null}
+  else if(window.matchMedia('(display-mode: standalone)').matches)alert('اپلیکیشن ایوان زی هم‌اکنون روی گوشی نصب شده است.');
+  else alert('برای نصب ایوان زی، از منوی مرورگر گزینه «افزودن به صفحه اصلی» یا «نصب برنامه» را انتخاب کنید.');
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
